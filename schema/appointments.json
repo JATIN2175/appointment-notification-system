@@ -1,0 +1,16 @@
+{
+  "table": "appointments",
+  "description": "kschema table definition. kschema reads this file on every insert/update to generate the primary key and validate the record.",
+  "columns": [
+    { "field": "pk", "type": "number", "primary": true, "isConsider": true },
+    { "field": "appointmentNo", "type": "text", "isConsider": true, "isInput": true, "pattern": "^A-\\d{3,}$" },
+    { "field": "date", "type": "text", "isConsider": true, "isInput": true, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    { "field": "name", "type": "text", "isConsider": true, "isInput": true, "minLength": 2, "maxLength": 60 },
+    { "field": "mobile", "type": "text", "isConsider": true, "isInput": true, "pattern": "^[6-9]\\d{9}$" },
+    { "field": "status", "type": "text", "isConsider": true, "enum": ["Waiting", "Called", "Completed"], "defaultValue": "Waiting" },
+    { "field": "callCount", "type": "number", "isConsider": true, "defaultValue": 0 },
+    { "field": "createdAt", "type": "text", "isConsider": true },
+    { "field": "calledAt", "type": "text", "isConsider": true },
+    { "field": "completedAt", "type": "text", "isConsider": true }
+  ]
+}

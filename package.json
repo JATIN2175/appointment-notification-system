@@ -1,0 +1,31 @@
+{
+  "name": "appointment-registration-notifier",
+  "version": "1.0.0",
+  "description": "Appointment registration (doctor desk) and live display screen with notification sound, built on KeshavSoft libraries.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/"
+  },
+  "engines": {
+    "node": ">=20.10"
+  },
+  "keywords": [
+    "appointment",
+    "queue",
+    "token-display",
+    "keshavsoft",
+    "kschema",
+    "websocket"
+  ],
+  "author": "JATIN2175",
+  "license": "MIT",
+  "dependencies": {
+    "@keshavsoft/kschema": "^1.18.1",
+    "dom-primitive-bindings": "^1.9.1",
+    "ws": "^8.23.2",
+    "ws-primitive-bindings": "https://codeload.github.com/keshavsoft/ws-primitive-bindings/tar.gz/1fde741aa49a66f0380f89b2930132b013048e3b"
+  }
+}
