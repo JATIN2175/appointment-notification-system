@@ -1,5 +1,7 @@
 # Appointment Registration & Notification System
 
+[![Test](https://github.com/JATIN2175/appointment-notification-system/actions/workflows/test.yml/badge.svg)](https://github.com/JATIN2175/appointment-notification-system/actions/workflows/test.yml)
+
 A small clinic queue system with two interfaces:
 
 - **Doctor / Registration desk** (`/doctor/`): register patients, issue appointment numbers, call, recall, complete, edit and delete appointments.
@@ -31,7 +33,7 @@ The system uses Node.js and plain HTML/CSS/JS. Data is stored in a JSON file thr
 
 ## Quick start
 
-**Requirements:** Node.js **20.10 or newer** (tested on Node 26) and npm. You don't need git, a database or a build step.
+**Requirements:** Node.js **20.10 or newer** and npm. CI runs on Node 20, 22 and 24; I developed on Node 26. You don't need git, a database or a build step.
 
 ```bash
 git clone https://github.com/JATIN2175/appointment-notification-system.git
@@ -329,7 +331,8 @@ Problems I hit while integrating the KeshavSoft libraries, and how I fixed them:
 6. **`dom-primitive-bindings` v9 bindings accept only `{ event, action }`** (no per-element selector, unlike its v7 docs). **Fix:** one delegated `click` action reads `event.target.closest("[data-action]")` and looks the command up in a small `commands` map.
 7. **Browser autoplay policy.** An `AudioContext` created without a user gesture starts *suspended*, so a call would be silent until someone touches the screen. **Fix:** the display shows a "Tap anywhere to enable sound" banner until `audioContext.resume()` succeeds. Mute state is remembered in `localStorage`.
 8. **Double announcements.** After a reconnect, or when two messages arrive close together, the same call could be announced twice. **Fix:** `onCalled` stores `pk:callCount:calledAt` in `sessionStorage` and skips a call it has already announced. Reconnects send only `state` (never `called`), so a refresh never replays the sound.
-9. **Security basics.** Patient names are HTML-escaped before rendering. The static server rejects `..`, encoded traversal (`%2e%2e`, `..%2f`) and null bytes, and only exposes the `src` folders of the two KeshavSoft browser packages. JSON bodies are limited to 16 KB.
+9. **Node 20 has no global `WebSocket` client** (it was added in Node 22), so the WebSocket test failed on CI only for Node 20. **Fix:** the test uses `globalThis.WebSocket ?? WebSocket from "ws"`. The app itself never needed it.
+10. **Security basics.** Patient names are HTML-escaped before rendering. The static server rejects `..`, encoded traversal (`%2e%2e`, `..%2f`) and null bytes, and only exposes the `src` folders of the two KeshavSoft browser packages. JSON bodies are limited to 16 KB.
 
 ---
 
