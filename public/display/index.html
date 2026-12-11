@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Now Calling · Display</title>
+    <link rel="icon" href="/assets/img/favicon.svg" />
+    <link rel="stylesheet" href="/assets/css/app.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "dom-primitive-bindings": "/lib/dom-primitive-bindings/index.js",
+          "ws-primitive-bindings": "/lib/ws-primitive-bindings/index.js"
+        }
+      }
+    </script>
+    <script type="module" src="./index.js"></script>
+  </head>
+  <body class="display">
+    <div id="display-app" class="d-app">
+      <header class="d-top">
+        <div class="brand">
+          <img src="/assets/img/favicon.svg" alt="" />
+          <span>Outpatient Department<small id="d-date"></small></span>
+        </div>
+        <div class="spacer"></div>
+        <span class="conn" id="conn" data-state="connecting">Connecting…</span>
+        <button type="button" class="d-icon-btn" data-action="toggle-sound" id="sound-toggle" aria-pressed="true">🔔 Sound on</button>
+        <button type="button" class="d-icon-btn" data-action="fullscreen" title="Full screen">⛶</button>
+        <div class="d-clock" id="clock"></div>
+      </header>
+
+      <main class="d-main">
+        <section class="d-now is-empty" id="now" aria-live="assertive" aria-atomic="true">
+          <p class="d-label">Now calling</p>
+          <div class="d-token" id="now-token">— — —</div>
+          <div class="d-name" id="now-name">Please wait for your number</div>
+          <span class="pill d-status" id="now-status" hidden></span>
+          <p class="d-sub" id="now-sub"></p>
+        </section>
+
+        <aside class="d-side">
+          <section class="d-panel">
+            <h3>Up next</h3>
+            <ol class="d-list" id="next-list"></ol>
+          </section>
+          <section class="d-panel">
+            <h3>Recently called</h3>
+            <ol class="d-list" id="recent-list"></ol>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="d-foot">
+        <span>Please keep your appointment number ready.</span>
+        <span class="counts" id="counts"></span>
+      </footer>
+
+      <button type="button" class="sound-banner" data-action="enable-sound" id="sound-banner" hidden>🔈 Tap anywhere to enable sound announcements</button>
+    </div>
+  </body>
+</html>
