@@ -4,6 +4,8 @@
 
 A small clinic queue system with two interfaces:
 
+**Live demo:** https://appointment-notification-system-i45t.onrender.com · [Doctor desk](https://appointment-notification-system-i45t.onrender.com/doctor/) · [Display](https://appointment-notification-system-i45t.onrender.com/display/) *(free hosting: the first load after 15 minutes idle takes about a minute)*
+
 - **Doctor / Registration desk** (`/doctor/`): register patients, issue appointment numbers, call, recall, complete, edit and delete appointments.
 - **Display screen** (`/display/`): a waiting-room TV screen. It shows the called appointment live, with a chime and a spoken announcement.
 
