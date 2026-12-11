@@ -1,11 +1,15 @@
 /**
- * End-to-end over real HTTP + WebSocket (Node's built-in fetch and WebSocket).
+ * End-to-end over real HTTP + WebSocket (Node's built-in fetch; WebSocket client built in on Node 22+, ws package on Node 20).
  */
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createApp } from "../src/app.js";
 import { root, schemaDir, tempDataDir } from "./helpers.js";
 import path from "node:path";
+import { WebSocket as WsClient } from "ws";
+
+// Node 22+ has a global WebSocket client; Node 20 does not, so fall back to the ws package.
+const WebSocketClient = globalThis.WebSocket ?? WsClient;
 
 let app, base, wsUrl;
 
@@ -36,7 +40,7 @@ const json = async (method, url, body) => {
 /** Open a socket and collect messages; resolves once the first message arrives. */
 const openSocket = (role) =>
   new Promise((resolve, reject) => {
-    const socket = new WebSocket(`${wsUrl}?role=${role}`);
+    const socket = new WebSocketClient(`${wsUrl}?role=${role}`);
     const messages = [];
     const waiters = [];
     socket.addEventListener("message", (event) => {
