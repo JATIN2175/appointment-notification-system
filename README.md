@@ -54,6 +54,12 @@ At startup the server also prints LAN addresses, for example `http://192.168.1.2
 
 > **Sound:** browsers block audio until someone interacts with the page. Tap anywhere on the display once (a yellow banner asks for it). After that, every call plays a chime and a spoken announcement. The 🔔/🔕 button mutes and unmutes the sound.
 
+### Deploy (live URL)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/JATIN2175/appointment-notification-system)
+
+`render.yaml` sets up a free Render web service (`npm ci` → `npm start`, health check `/api/health`). Render supports long-lived WebSocket connections, which static hosts such as GitHub Pages and serverless platforms such as Vercel do not. On the free plan the service sleeps after 15 minutes without traffic (the first request then takes about a minute), and the data file resets when the service restarts.
+
 ### Scripts
 
 | Command | What it does |

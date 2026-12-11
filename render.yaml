@@ -1,0 +1,15 @@
+# One-click deploy on Render (free web service: Node + WebSocket support).
+# https://render.com/deploy?repo=https://github.com/JATIN2175/appointment-notification-system
+services:
+  - type: web
+    name: appointment-notification-system
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: CLINIC_TZ
+        value: Asia/Kolkata
