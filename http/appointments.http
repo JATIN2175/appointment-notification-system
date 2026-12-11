@@ -1,0 +1,50 @@
+### REST Client / IntelliJ HTTP file. Start the server first: npm start
+@base = http://localhost:3000/api
+
+### Health
+GET {{base}}/health
+
+### Display snapshot (what the display screen shows)
+GET {{base}}/state
+
+### List today's appointments (optional ?status=Waiting|Called|Completed&date=YYYY-MM-DD)
+GET {{base}}/appointments
+
+### Register a patient -> 201 + appointment number
+POST {{base}}/appointments
+Content-Type: application/json
+
+{ "name": "Ravi Kumar", "mobile": "98765 43210" }
+
+### Validation error -> 400
+POST {{base}}/appointments
+Content-Type: application/json
+
+{ "name": "R", "mobile": "12345" }
+
+### Get one
+GET {{base}}/appointments/1
+
+### Edit name / mobile
+PATCH {{base}}/appointments/1
+Content-Type: application/json
+
+{ "name": "Ravi K" }
+
+### Call the next waiting patient (broadcasts "called" + "state")
+POST {{base}}/appointments/call-next
+
+### Call a specific appointment
+POST {{base}}/appointments/1/call
+
+### Recall (re-announce) the current appointment
+POST {{base}}/appointments/1/recall
+
+### Set status: Waiting | Called | Completed
+PATCH {{base}}/appointments/1/status
+Content-Type: application/json
+
+{ "status": "Completed" }
+
+### Delete
+DELETE {{base}}/appointments/1
