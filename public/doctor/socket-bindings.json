@@ -1,0 +1,7 @@
+[
+  { "event": "open", "action": "onOpen" },
+  { "event": "message", "type": "state", "action": "onState" },
+  { "event": "message", "type": "called", "action": "onCalled" },
+  { "event": "message", "type": "presence", "action": "onPresence" },
+  { "event": "close", "action": "onClose" }
+]

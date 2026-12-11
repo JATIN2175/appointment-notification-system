@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Doctor Desk · Appointments</title>
+    <link rel="icon" href="/assets/img/favicon.svg" />
+    <link rel="stylesheet" href="/assets/css/app.css" />
+    <!-- KeshavSoft libraries are served from node_modules by the Node server -->
+    <script type="importmap">
+      {
+        "imports": {
+          "dom-primitive-bindings": "/lib/dom-primitive-bindings/index.js",
+          "ws-primitive-bindings": "/lib/ws-primitive-bindings/index.js"
+        }
+      }
+    </script>
+    <script type="module" src="./index.js"></script>
+  </head>
+  <body>
+    <div id="doctor-app">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <img src="/assets/img/favicon.svg" alt="" />
+          <span>Doctor Desk<small>Appointment registration</small></span>
+        </a>
+        <div class="spacer"></div>
+        <div class="meta">
+          <span class="date" id="today"></span>
+          <span id="displays" title="Display screens connected">📺 0 displays</span>
+          <span class="conn" id="conn" data-state="connecting">Connecting…</span>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="/display/" target="_blank" rel="noopener">Open display ↗</a>
+      </header>
+
+      <main class="desk-grid">
+        <div class="desk-side">
+          <!-- A. Register a patient -->
+          <section class="card" aria-labelledby="form-title">
+            <h2 id="form-title">Register patient</h2>
+            <form id="register-form" novalidate autocomplete="off">
+              <input type="hidden" name="pk" />
+              <label class="field">
+                <span>Patient name</span>
+                <input class="input" name="name" maxlength="60" placeholder="e.g. Ravi Kumar" required />
+              </label>
+              <label class="field">
+                <span>Mobile number</span>
+                <div class="input-group">
+                  <span class="addon">+91</span>
+                  <input class="input" name="mobile" inputmode="numeric" maxlength="14" placeholder="98765 43210" required />
+                </div>
+                <small class="field-hint">10 digits, starts with 6, 7, 8 or 9</small>
+              </label>
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg" id="submit-btn">Register &amp; issue number</button>
+                <button type="button" class="btn btn-ghost btn-lg" data-action="cancel-edit" id="cancel-edit" hidden>Cancel</button>
+              </div>
+            </form>
+            <div class="issued" id="issued" hidden></div>
+          </section>
+
+          <!-- Now serving + call controls -->
+          <section class="card now-card" aria-labelledby="now-title">
+            <div class="card-head">
+              <h2 id="now-title">Now serving</h2>
+              <span class="pill" id="now-pill" hidden></span>
+            </div>
+            <div id="now-body" class="now-body"><p class="now-empty">No one has been called yet.</p></div>
+            <div class="now-actions">
+              <button class="btn btn-ghost" data-action="recall-current" id="recall-current" disabled>🔔 Recall</button>
+              <button class="btn btn-done" data-action="complete-current" id="complete-current" disabled>✓ Complete</button>
+              <button class="btn btn-primary btn-lg btn-next" data-action="call-next" id="call-next">📣 Call next patient</button>
+            </div>
+            <p class="next-hint" id="next-hint"></p>
+          </section>
+        </div>
+
+        <!-- Registered appointments -->
+        <section class="card" aria-labelledby="list-title">
+          <div class="card-head">
+            <h2 id="list-title">Today's appointments</h2>
+          </div>
+          <div class="stats" id="stats"></div>
+          <div class="toolbar">
+            <div class="tabs" role="group" aria-label="Filter by status" id="tabs"></div>
+            <input class="input search" type="search" id="search" placeholder="Search name, number or mobile…" aria-label="Search appointments" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>No.</th>
+                  <th>Patient</th>
+                  <th class="col-mobile">Mobile</th>
+                  <th>Status</th>
+                  <th class="col-time">Time</th>
+                  <th style="text-align: right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <div class="toasts" id="toasts" aria-live="polite"></div>
+    </div>
+  </body>
+</html>
